@@ -5,6 +5,7 @@ import com.nifty.sellerfootprint.data.NseDataRepository
 import com.nifty.sellerfootprint.data.NseReportFetcher
 import com.nifty.sellerfootprint.data.NseReportParsers
 import com.nifty.sellerfootprint.data.TempStorageManager
+import com.nifty.sellerfootprint.data.TradingCalendarEngine
 import com.nifty.sellerfootprint.data.ForwardTestStore
 import com.nifty.sellerfootprint.engine.AnalysisOrchestrator
 import com.nifty.sellerfootprint.engine.Rules
@@ -140,7 +141,7 @@ class NseParsersStorageAndHistoryTest {
             val list = mutableListOf<LocalDate>()
             var d = targetDate
             while (list.size < Rules.WINDOW_SESSIONS) {
-                if (d.dayOfWeek != DayOfWeek.SATURDAY && d.dayOfWeek != DayOfWeek.SUNDAY && d != LocalDate.of(2026, 3, 3)) {
+                if (TradingCalendarEngine.isProbableTradingDay(d)) {
                     list.add(d)
                 }
                 d = d.minusDays(1)
