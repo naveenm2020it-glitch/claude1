@@ -7,6 +7,7 @@ import com.nifty.sellerfootprint.data.NseReportParsers
 import com.nifty.sellerfootprint.data.TempStorageManager
 import com.nifty.sellerfootprint.data.ForwardTestStore
 import com.nifty.sellerfootprint.engine.AnalysisOrchestrator
+import com.nifty.sellerfootprint.engine.Rules
 import com.nifty.sellerfootprint.model.OptionSide
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -104,7 +105,7 @@ class NseParsersStorageAndHistoryTest {
         history.recordAnalysis(result)
 
         val statsBefore = storage.getStorageStats()
-        assertTrue(statsBefore.fileCount >= 22)
+        assertTrue(statsBefore.fileCount >= Rules.WINDOW_SESSIONS)
         assertEquals(1, history.loadHistory().size)
 
         // Delete temporary NSE reports
@@ -138,7 +139,7 @@ class NseParsersStorageAndHistoryTest {
         private val validDates: Set<LocalDate> = run {
             val list = mutableListOf<LocalDate>()
             var d = targetDate
-            while (list.size < 22) {
+            while (list.size < Rules.WINDOW_SESSIONS) {
                 if (d.dayOfWeek != DayOfWeek.SATURDAY && d.dayOfWeek != DayOfWeek.SUNDAY && d != LocalDate.of(2026, 3, 3)) {
                     list.add(d)
                 }
