@@ -119,8 +119,8 @@ object TradingCalendarEngine {
 
     /**
      * Generates candidate trading dates walking backward from [endDate] inclusive.
-     * Requests extra buffer sessions (e.g., 32 candidate dates for a 22-session window)
-     * so unscheduled exchange holidays discovered via HTTP 404 do not truncate the 22-session window.
+     * Requests extra buffer sessions so unscheduled exchange holidays discovered via HTTP 404
+     * do not truncate the configured analysis window.
      */
     fun generateCandidateBackwardSessions(
         endDate: LocalDate,
@@ -129,7 +129,7 @@ object TradingCalendarEngine {
         val result = mutableListOf<LocalDate>()
         var cursor = endDate
         var safetyCounter = 0
-        while (result.size < targetCount && safetyCounter < 120) {
+        while (result.size < targetCount && safetyCounter < targetCount * 3) {
             if (isProbableTradingDay(cursor)) {
                 result.add(cursor)
             }
